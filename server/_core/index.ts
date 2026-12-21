@@ -9,11 +9,6 @@ import { serveStatic, setupVite } from "./vite";
 
 const port = process.env.PORT || 3000;
 
-server.listen(port, () => {
-  console.log(`Server running on port ${port}`);
-});
-
-
 async function startServer() {
   const app = express();
   const server = createServer(app);
@@ -43,4 +38,7 @@ async function startServer() {
   });
 }
 
-startServer().catch(console.error);
+startServer().catch(error => {
+  console.error("Failed to start server", error);
+  process.exitCode = 1;
+});
