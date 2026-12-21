@@ -16,7 +16,7 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: path.resolve(projectRoot, "dist/public"),
+    outDir: path.resolve(projectRoot, "dist"),
     emptyOutDir: true,
   },
 });
